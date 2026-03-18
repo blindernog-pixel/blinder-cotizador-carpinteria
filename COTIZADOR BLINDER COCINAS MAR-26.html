@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador Blinder | Proyectos Especiales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfcfc; color: #333; }
+        .tab-active { border-bottom: 4px solid #1a202c; color: #1a202c; font-weight: 700; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        input, select { border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; outline: none; transition: all 0.2s; font-size: 0.9rem; }
+        input:focus { border-color: #1a202c; }
+        .btn-primary { background-color: #1a202c; color: white; transition: all 0.3s; letter-spacing: 1px; }
+        .btn-primary:hover { background-color: #4a5568; transform: translateY(-1px); }
+        .item-desglose { font-size: 0.75rem; color: #666; border-left: 1px solid #ddd; margin-left: 5px; padding-left: 8px; margin-top: 2px; }
+        @media print { .no-print { display: none; } .card { box-shadow: none; border: 1px solid #eee; } }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 border-b pb-6">
+            <div class="text-left">
+                <h1 class="text-3xl font-bold tracking-[5px] text-gray-800 uppercase">BLINDER</h1>
+                <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-widest mt-1">Cocinas & Espacios de Autor</p>
+            </div>
+            <div class="mt-4 md:mt-0 w-full md:w-80">
+                <label class="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Nombre del Cliente / Referencia:</label>
+                <input type="text" id="cliente-nombre" class="w-full border-0 border-b-2 rounded-none bg-transparent focus:border-gray-800 font-semibold" placeholder="Ej. Familia Reséndiz">
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-7 space-y-6 no-print">
+                <div class="flex flex-wrap border-b border-gray-100 bg-white rounded-t-lg">
+                    <button onclick="showTab('cocina')" id="tab-cocina" class="px-6 py-3 tab-active transition">Cocinas</button>
+                    <button onclick="showTab('closet')" id="tab-closet" class="px-6 py-3 text-gray-400 hover:text-gray-600 transition">Closets</button>
+                    <button onclick="showTab('walkin')" id="tab-walkin" class="px-6 py-3 text-gray-400 hover:text-gray-600 transition">Walk-in</button>
+                    <button onclick="showTab('banio')" id="tab-banio" class="px-6 py-3 text-gray-400 hover:text-gray-600 transition">Baños</button>
+                    <button onclick="showTab('tv')" id="tab-tv" class="px-6 py-3 text-gray-400 hover:text-gray-600 transition font-bold">MTV (TV)</button>
+                </div>
+
+                <div class="card p-8">
+                    <div id="content-cocina" class="tab-content space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex flex-col">
+                                <label class="text-[10px] font-bold mb-1 uppercase text-gray-400">Modelo Acabado</label>
+                                <select id="cocina-tipo">
+                                    <option value="12320">Blanco</option>
+                                    <option value="14000">Bitono</option>
+                                    <option value="15300">Full Color</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="text-[10px] font-bold mb-1 uppercase text-gray-400">ML de Cocina (Base/Sup)</label>
+                                <input type="number" id="cocina-ml" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-dashed">
+                            <div>
+                                <label class="text-[10px] font-bold block mb-1 uppercase text-gray-400">Barra / Isla (ML)</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="cocina-isla-ml" class="w-1/2" placeholder="ml">
+                                    <select id="cocina-isla-perc" class="w-1/2">
+                                        <option value="0.50">50%</option>
+                                        <option value="0.65">65%</option>
+                                        <option value="0.75">75%</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold block mb-1 uppercase text-gray-400">Torres Adicionales (ML)</label>
+                                <input type="number" id="cocina-torre-ml" class="w-full" placeholder="ml extra">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold block mb-1 uppercase text-gray-400">Luz LED (ML Totales)</label>
+                                <input type="number" id="cocina-led" class="w-full" placeholder="ml">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold block mb-1 uppercase text-gray-400">Vidrio Templado Filtrasol (m²)</label>
+                                <input type="number" id="cocina-vidrio" class="w-full" placeholder="m²">
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 bg-gray-50 p-3 rounded">
+                            <input type="checkbox" id="cocina-superior" class="w-4 h-4">
+                            <label for="cocina-superior" class="text-xs font-semibold uppercase">Muebles superiores > 1m altura (+15%)</label>
+                        </div>
+                        <button onclick="agregarCotizacion('cocina')" class="btn-primary w-full py-3 rounded-lg font-bold uppercase text-xs">Agregar Cocina</button>
+                    </div>
+
+                    <div id="content-closet" class="tab-content hidden space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex flex-col">
+                                <label class="text-[10px] font-bold mb-1 uppercase text-gray-400">Acabado Closet</label>
+                                <select id="closet-tipo">
+                                    <option value="16500">Blanco</option>
+                                    <option value="17350">Blanco con vistas amaderadas</option>
+                                    <option value="19850">Full Color</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="text-[10px] font-bold mb-1 uppercase text-gray-400">Metros Lineales</label>
+                                <input type="number" id="closet-ml" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                            <div><label class="text-[10px] font-bold">Zapatero/Alajero (ML)</label><div class="flex gap-1"><input type="number" id="closet-extra-ml" class="w-1/2"><select id="closet-extra-perc" class="w-1/2"><option value="0.50">50%</option><option value="0.65">65%</option><option value="0.75">75%</option></select></div></div>
+                            <div><label class="text-[10px] font-bold">Luz LED (ML)</label><input type="number" id="closet-led" class="w-full"></div>
+                        </div>
+                        <div class="flex items-center gap-2"><input type="checkbox" id="closet-altura" class="w-4 h-4"><label for="closet-altura" class="text-xs">Altura 3.0m - 3.4m (+10%)</label></div>
+                        <button onclick="agregarCotizacion('closet')" class="btn-primary w-full py-3 rounded-lg font-bold uppercase text-xs">Agregar Closet</button>
+                    </div>
+
+                    <div id="content-walkin" class="tab-content hidden space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <select id="walkin-tipo" class="w-full"><option value="12320">Blanco</option><option value="14500">Bitono</option><option value="16610">Full Color</option></select>
+                            <input type="number" id="walkin-ml" placeholder="Metros lineales">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                            <div><label class="text-[10px] font-bold uppercase">Zapatero/Alajero (ML)</label><div class="flex gap-1"><input type="number" id="walkin-extra-ml" class="w-1/2"><select id="walkin-extra-perc" class="w-1/2"><option value="0.50">50%</option><option value="0.65">65%</option><option value="0.75">75%</option></select></div></div>
+                            <div><label class="text-[10px] font-bold uppercase">Luz LED (ML)</label><input type="number" id="walkin-led" class="w-full"></div>
+                        </div>
+                        <div class="flex items-center gap-2"><input type="checkbox" id="walkin-altura" class="w-4 h-4"><label for="walkin-altura" class="text-xs uppercase font-semibold">Altura 3.0m - 3.4m (+10%)</label></div>
+                        <button onclick="agregarCotizacion('walkin')" class="btn-primary w-full py-3 rounded-lg font-bold uppercase text-xs">Agregar Walk-in</button>
+                    </div>
+
+                    <div id="content-banio" class="tab-content hidden space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <select id="banio-base" class="w-full"><option value="12320">Ref. Blanco</option><option value="15300">Ref. Full Color</option></select>
+                            <input type="number" id="banio-ml" placeholder="ML de mueble">
+                            <select id="banio-tipo" onchange="updateBanioOptions()" class="w-full"><option value="volado">Volado</option><option value="piso">A Piso</option></select>
+                            <select id="banio-perc" class="w-full"><option value="0.50">50%</option><option value="0.60">60%</option><option value="0.70">70%</option></select>
+                        </div>
+                        <button onclick="agregarCotizacion('banio')" class="btn-primary w-full py-3 rounded-lg font-bold uppercase text-xs">Agregar Mueble de Baño</button>
+                    </div>
+
+                    <div id="content-tv" class="tab-content hidden space-y-4">
+                        <div class="grid grid-cols-2 gap-4 border-b pb-4">
+                            <select id="tv-base" class="w-full"><option value="12320">Ref. Blanco</option><option value="15300">Ref. Full Color</option></select>
+                            <input type="number" id="tv-ml" placeholder="ML de mueble">
+                            <select id="tv-tipo" onchange="updateTVOptions()" class="w-full"><option value="volado">Volado</option><option value="piso">A Piso</option></select>
+                            <select id="tv-perc" class="w-full"><option value="0.50">50%</option><option value="0.60">60%</option><option value="0.70">70%</option></select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg text-[10px] font-bold text-gray-500 uppercase">
+                            <div><label>Lambrín (PZS)</label><input type="number" id="tv-lambrin" class="w-full mt-1"></div>
+                            <div><label>Placa PVC (PZS)</label><input type="number" id="tv-pvc" class="w-full mt-1"></div>
+                            <div><label>Fondo Melamínico (Hojas)</label><div class="flex gap-1 mt-1"><input type="number" id="tv-fondo-cant" class="w-1/3"><select id="tv-fondo-tipo" class="w-2/3"><option value="2450">Blanco</option><option value="3550">Full Color</option></select></div></div>
+                            <div><label>Luz LED (ML)</label><input type="number" id="tv-led" class="w-full mt-1"></div>
+                            <div><label>Repisa 10cm (ML x Cant)</label><div class="flex gap-1 mt-1"><input type="number" id="tv-repisa-ml" class="w-1/2" placeholder="ml"><input type="number" id="tv-repisa-cant" class="w-1/2" placeholder="Cant"></div></div>
+                            <div><label>Librero (Ancho x Alto x Acabado)</label><div class="flex gap-1 mt-1"><input type="number" id="tv-lib-ancho" class="w-1/3" placeholder="An"><input type="number" id="tv-lib-alto" class="w-1/3" placeholder="Al"><select id="tv-lib-color" class="w-1/3"><option value="5550">B</option><option value="6550">FC</option></select></div></div>
+                        </div>
+                        <button onclick="agregarCotizacion('tv')" class="btn-primary w-full py-3 rounded-lg font-bold uppercase text-xs">Agregar MTV</button>
+                    </div>
+                </div>
+
+                <div class="card p-6 bg-gray-50 border-dashed border-2 border-gray-200">
+                    <h3 class="text-[10px] font-bold mb-4 uppercase text-gray-400">Conceptos Adicionales Manuales</h3>
+                    <div class="flex gap-3">
+                        <input type="text" id="manual-desc" class="flex-grow" placeholder="Descripción (Ej. Desmontaje, flete especial...)">
+                        <input type="number" id="manual-precio" class="w-32" placeholder="Precio $">
+                        <button onclick="agregarManual()" class="bg-gray-800 text-white px-8 rounded-lg font-bold">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="card p-8 sticky top-8 border-t-[12px] border-gray-800">
+                    <div class="text-center mb-6">
+                        <h3 class="text-lg font-bold uppercase tracking-widest text-gray-800">Presupuesto</h3>
+                        <p id="print-cliente" class="text-xs text-gray-500 font-bold mt-2 uppercase"></p>
+                    </div>
+                    
+                    <div id="resumen-items" class="space-y-6 max-h-[600px] overflow-y-auto mb-6 pr-2">
+                        <p class="text-center text-gray-300 italic text-sm py-10">Agregue elementos para ver el desglose</p>
+                    </div>
+
+                    <div class="border-t pt-4 space-y-3">
+                        <div class="flex justify-between text-xs text-gray-500 font-semibold">
+                            <span>SUBTOTAL:</span>
+                            <span id="subtotal-val">$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-gray-800">
+                            <div class="flex items-center gap-2">
+                                <span class="text-blue-600 font-bold">DESCUENTO (%):</span>
+                                <input type="number" id="desc-perc" value="0" oninput="actualizarResumen()" class="w-14 p-1 text-center border rounded no-print">
+                            </div>
+                            <span id="desc-val" class="font-bold text-blue-600">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-2xl font-bold text-gray-900 border-t-2 border-gray-100 pt-4">
+                            <span>TOTAL:</span>
+                            <span id="total-val">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 mt-8 no-print">
+                        <button onclick="window.print()" class="bg-gray-800 text-white py-4 rounded font-bold text-[10px] uppercase hover:bg-black transition">Generar PDF / Imprimir</button>
+                        <button onclick="limpiarTodo()" class="bg-white text-red-500 py-4 rounded font-bold text-[10px] uppercase border border-red-100 hover:bg-red-50 transition">Borrar Todo</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let itemsCotizados = [];
+
+        function showTab(category) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('content-' + category).classList.remove('hidden');
+            document.querySelectorAll('[id^="tab-"]').forEach(el => {
+                el.classList.remove('tab-active');
+                el.classList.add('text-gray-400');
+            });
+            document.getElementById('tab-' + category).classList.add('tab-active');
+            document.getElementById('tab-' + category).classList.remove('text-gray-400');
+        }
+
+        function formatM(val) { return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(val); }
+
+        function calcLED(metros, base) {
+            if (!metros || metros <= 0) return 0;
+            return (metros <= 2) ? base : base + ((metros - 2) * 1100);
+        }
+
+        function agregarCotizacion(tipo) {
+            let item = { id: Date.now(), categoria: "", total: 0, desglose: [] };
+
+            if (tipo === 'cocina') {
+                const base = parseFloat(document.getElementById('cocina-tipo').value);
+                const ml = parseFloat(document.getElementById('cocina-ml').value) || 0;
+                if (ml <= 0) return alert("Ingrese ML de cocina");
+
+                const nombreAcabado = document.getElementById('cocina-tipo').selectedOptions[0].text;
+                let costoCuerpo = ml * base;
+                let detCuerpo = `Cuerpo Cocina ${nombreAcabado} (${ml}ml)`;
+                if (document.getElementById('cocina-superior').checked) {
+                    costoCuerpo *= 1.15;
+                    detCuerpo += " + Muebles > 1m";
+                }
+                
+                item.categoria = "Cocina " + nombreAcabado;
+                item.desglose.push({ nom: detCuerpo, sub: costoCuerpo });
+
+                const islaMl = parseFloat(document.getElementById('cocina-isla-ml').value) || 0;
+                if (islaMl > 0) {
+                    const perc = parseFloat(document.getElementById('cocina-isla-perc').value);
+                    item.desglose.push({ nom: `Barra / Isla (${islaMl}ml al ${perc*100}%)`, sub: islaMl * base * perc });
+                }
+
+                const torreMl = parseFloat(document.getElementById('cocina-torre-ml').value) || 0;
+                if (torreMl > 0) item.desglose.push({ nom: `Torres / Muebles Completos (${torreMl}ml)`, sub: torreMl * base * 1.35 });
+
+                const led = parseFloat(document.getElementById('cocina-led').value) || 0;
+                if (led > 0) item.desglose.push({ nom: `Luz LED Perimetral (${led}m)`, sub: calcLED(led, 3450) });
+
+                const vidrio = parseFloat(document.getElementById('cocina-vidrio').value) || 0;
+                if (vidrio > 0) item.desglose.push({ nom: `Vidrio Templado Filtrasol (${vidrio}m²)`, sub: vidrio * 6250 });
+            }
+
+            if (tipo === 'closet') {
+                const base = parseFloat(document.getElementById(`closet-tipo`).value);
+                const ml = parseFloat(document.getElementById(`closet-ml`).value) || 0;
+                if (ml <= 0) return alert("Ingrese ML");
+
+                let costoCuerpo = ml * base;
+                const nombreAcabado = document.getElementById('closet-tipo').selectedOptions[0].text;
+                let det = `Cuerpo de Closet (${ml}ml)`;
+                if (document.getElementById(`closet-altura`).checked) {
+                    costoCuerpo *= 1.10;
+                    det += " + Altura Especial";
+                }
+                
+                item.categoria = "Closet " + nombreAcabado;
+                item.desglose.push({ nom: det, sub: costoCuerpo });
+
+                const extraMl = parseFloat(document.getElementById(`closet-extra-ml`).value) || 0;
+                if (extraMl > 0) {
+                    const perc = parseFloat(document.getElementById(`closet-extra-perc`).value);
+                    item.desglose.push({ nom: `Zapatero / Alajero (${extraMl}ml)`, sub: extraMl * base * perc });
+                }
+
+                const led = parseFloat(document.getElementById(`closet-led`).value) || 0;
+                if (led > 0) item.desglose.push({ nom: `Luz LED en Interiores (${led}m)`, sub: calcLED(led, 3450) });
+            }
+
+            if (tipo === 'walkin') {
+                const base = parseFloat(document.getElementById(`walkin-tipo`).value);
+                const ml = parseFloat(document.getElementById(`walkin-ml`).value) || 0;
+                if (ml <= 0) return alert("Ingrese ML");
+
+                let costoCuerpo = ml * base;
+                const nombreAcabado = document.getElementById('walkin-tipo').selectedOptions[0].text;
+                let det = `Estructura Walk-in (${ml}ml)`;
+                if (document.getElementById(`walkin-altura`).checked) {
+                    costoCuerpo *= 1.10;
+                    det += " + Altura Especial";
+                }
+                
+                item.categoria = "Walk-in Closet " + nombreAcabado;
+                item.desglose.push({ nom: det, sub: costoCuerpo });
+
+                const extraMl = parseFloat(document.getElementById(`walkin-extra-ml`).value) || 0;
+                if (extraMl > 0) {
+                    const perc = parseFloat(document.getElementById(`walkin-extra-perc`).value);
+                    item.desglose.push({ nom: `Zapatero / Alajero (${extraMl}ml)`, sub: extraMl * base * perc });
+                }
+
+                const led = parseFloat(document.getElementById(`walkin-led`).value) || 0;
+                if (led > 0) item.desglose.push({ nom: `Luz LED en Interiores (${led}m)`, sub: calcLED(led, 3450) });
+            }
+
+            if (tipo === 'banio') {
+                const base = parseFloat(document.getElementById('banio-base').value);
+                const ml = parseFloat(document.getElementById('banio-ml').value) || 0;
+                const perc = parseFloat(document.getElementById('banio-perc').value);
+                const t = document.getElementById('banio-tipo').value;
+                if (ml <= 0) return alert("Ingrese ML");
+
+                item.categoria = "Mueble de Baño " + (t === 'volado' ? 'Volado' : 'a Piso');
+                item.desglose.push({ nom: `Mueble ${ml}ml con cubierta melamínica`, sub: ml * base * perc });
+            }
+
+            if (tipo === 'tv') {
+                const base = parseFloat(document.getElementById('tv-base').value);
+                const ml = parseFloat(document.getElementById('tv-ml').value) || 0;
+                const perc = parseFloat(document.getElementById('tv-perc').value);
+                
+                item.categoria = "MTV (Mueble de TV)";
+                if (ml > 0) item.desglose.push({ nom: `Mueble principal (${ml}ml)`, sub: ml * base * perc });
+
+                const lam = parseInt(document.getElementById('tv-lambrin').value) || 0;
+                if (lam > 0) item.desglose.push({ nom: `Sección Lambrín (${lam} pzs)`, sub: (lam <= 4) ? 2000 : 2000 + (lam-4)*500 });
+
+                const pvc = parseInt(document.getElementById('tv-pvc').value) || 0;
+                if (pvc > 0) item.desglose.push({ nom: `Placa PVC 1.2 x 2.4 (${pvc} pzs)`, sub: pvc * 2690 });
+
+                const led = parseFloat(document.getElementById('tv-led').value) || 0;
+                if (led > 0) item.desglose.push({ nom: `Luz LED (${led}m)`, sub: calcLED(led, 3000) });
+
+                const rMl = parseFloat(document.getElementById('tv-repisa-ml').value) || 0;
+                const rC = parseInt(document.getElementById('tv-repisa-cant').value) || 0;
+                if (rC > 0) item.desglose.push({ nom: `${rC} Repisas Gruesas 10cm (${rMl}ml)`, sub: rC * (Math.max(rMl, 0.5) * 3150) });
+
+                const libAn = parseFloat(document.getElementById('tv-lib-ancho').value) || 0;
+                const libAl = parseFloat(document.getElementById('tv-lib-alto').value) || 0;
+                if (libAn > 0 && libAl > 0) {
+                    const libC = parseFloat(document.getElementById('tv-lib-color').value);
+                    const m2 = libAn * libAl;
+                    item.desglose.push({ nom: `Librero lateral (${m2.toFixed(2)}m²)`, sub: Math.max(m2, 1) * libC });
+                }
+            }
+
+            item.total = item.desglose.reduce((a, b) => a + b.sub, 0);
+            if (item.total > 0) {
+                itemsCotizados.push(item);
+                actualizarResumen();
+            }
+        }
+
+        function agregarManual() {
+            const desc = document.getElementById('manual-desc').value;
+            const precio = parseFloat(document.getElementById('manual-precio').value);
+            if (!desc || isNaN(precio)) return;
+            itemsCotizados.push({ id: Date.now(), categoria: "Servicio / Adicional", total: precio, desglose: [{ nom: desc, sub: precio }] });
+            document.getElementById('manual-desc').value = ""; document.getElementById('manual-precio').value = "";
+            actualizarResumen();
+        }
+
+        function actualizarResumen() {
+            const cliente = document.getElementById('cliente-nombre').value;
+            document.getElementById('print-cliente').innerText = cliente ? "Cliente: " + cliente : "";
+            
+            const container = document.getElementById('resumen-items');
+            if (itemsCotizados.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-300 italic text-sm py-10">Agregue elementos para ver el desglose</p>';
+                document.getElementById('subtotal-val').innerText = "$0.00";
+                document.getElementById('total-val').innerText = "$0.00";
+                return;
+            }
+
+            container.innerHTML = "";
+            let subtotalTotal = 0;
+
+            itemsCotizados.forEach(item => {
+                subtotalTotal += item.total;
+                const div = document.createElement('div');
+                div.className = "group relative border-b border-gray-100 pb-4";
+                div.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-[11px] uppercase text-gray-800 tracking-tighter">${item.categoria}</h4>
+                        <span class="font-bold text-sm">${formatM(item.total)}</span>
+                    </div>
+                    ${item.desglose.map(d => `<div class="flex justify-between item-desglose"><span>${d.nom}</span><span>${formatM(d.sub)}</span></div>`).join('')}
+                    <button onclick="eliminarItem(${item.id})" class="no-print absolute -left-8 top-0 text-red-200 hover:text-red-500 transition font-bold">✕</button>
+                `;
+                container.appendChild(div);
+            });
+
+            const percDesc = parseFloat(document.getElementById('desc-perc').value) || 0;
+            const montoDesc = subtotalTotal * (percDesc / 100);
+            const totalFinal = subtotalTotal - montoDesc;
+
+            document.getElementById('subtotal-val').innerText = formatM(subtotalTotal);
+            document.getElementById('desc-val').innerText = `-${formatM(montoDesc)}`;
+            document.getElementById('total-val').innerText = formatM(totalFinal);
+        }
+
+        function eliminarItem(id) { itemsCotizados = itemsCotizados.filter(i => i.id !== id); actualizarResumen(); }
+        function limpiarTodo() { if(confirm("¿Desea borrar toda la cotización actual?")) { itemsCotizados = []; actualizarResumen(); } }
+        
+        function updateBanioOptions() {
+            const t = document.getElementById('banio-tipo').value;
+            document.getElementById('banio-perc').innerHTML = t === 'volado' ? 
+                '<option value="0.50">50%</option><option value="0.60">60%</option><option value="0.70">70%</option>' :
+                '<option value="0.65">65%</option><option value="0.75">75%</option><option value="0.85">85%</option>';
+        }
+
+        function updateTVOptions() {
+            const t = document.getElementById('tv-tipo').value;
+            document.getElementById('tv-perc').innerHTML = t === 'volado' ? 
+                '<option value="0.50">50%</option><option value="0.60">60%</option><option value="0.70">70%</option>' :
+                '<option value="0.75">75%</option><option value="0.85">85%</option>';
+        }
+    </script>
+</body>
+</html>
